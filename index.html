@@ -409,11 +409,11 @@
 
             <label>
                 Add Participant
-                <span class="weight-hint">(Weight 1-20: higher = better chance)</span>
+                <span class="weight-hint">(Weight 10-20: higher = better chance)</span>
             </label>
             <div class="input-section">
                 <input type="text" id="nameInput" placeholder="Enter name..." maxlength="50">
-                <input type="number" id="weightInput" min="1" max="20" value="10" placeholder="1-20">
+                <input type="number" id="weightInput" min="10" max="20" value="10" placeholder="10-20">
                 <button class="btn btn-add" onclick="addParticipant()">Add</button>
             </div>
 
@@ -447,7 +447,7 @@
                 return;
             }
 
-            if (isNaN(weight) || weight < 1 || weight > 20) {
+            if (isNaN(weight) || weight < 10 || weight > 20) {
                 weight = 10;
             }
 
