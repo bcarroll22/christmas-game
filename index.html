@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Christmas Raffle</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Libre Baskerville', Georgia, serif;
+            background: repeating-linear-gradient(
+                0deg,
+                #d4e4d1 0px,
+                #d4e4d1 12px,
+                #c8dbc5 12px,
+                #c8dbc5 24px
+            );
+            min-height: 100vh;
+            padding: 30px 20px;
+            color: #2d4a3e;
+        }
+
+        .container {
+            max-width: 550px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: #faf8f3;
+            border-radius: 8px;
+            padding: 40px 35px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            border: 2px solid #5c7c6a;
+            position: relative;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            right: 8px;
+            bottom: 8px;
+            border: 1px solid #5c7c6a;
+            border-radius: 4px;
+            pointer-events: none;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .event-label {
+            font-size: 0.85rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #5c7c6a;
+            margin-bottom: 5px;
+        }
+
+        .title {
+            font-family: 'Pinyon Script', cursive;
+            font-size: 3.5rem;
+            color: #c45c4a;
+            line-height: 1.1;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-family: 'Pinyon Script', cursive;
+            font-size: 2.8rem;
+            color: #c45c4a;
+            margin-top: -10px;
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin: 20px 0;
+            color: #5c7c6a;
+        }
+
+        .divider-line {
+            height: 1px;
+            width: 60px;
+            background: #5c7c6a;
+        }
+
+        .divider-icon {
+            font-size: 1.2rem;
+        }
+
+        label {
+            color: #5c7c6a;
+            font-weight: 600;
+            display: block;
+            margin-bottom: 8px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+        }
+
+        .weight-hint {
+            font-size: 0.75rem;
+            color: #8a9e91;
+            font-weight: normal;
+            letter-spacing: 1px;
+            text-transform: none;
+        }
+
+        .input-section {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .input-section input[type="text"] {
+            flex: 2;
+            padding: 12px 15px;
+            border: 1px solid #5c7c6a;
+            border-radius: 4px;
+            font-size: 1rem;
+            font-family: 'Libre Baskerville', Georgia, serif;
+            background: #fff;
+        }
+
+        .input-section input[type="number"] {
+            flex: 1;
+            padding: 12px 15px;
+            border: 1px solid #5c7c6a;
+            border-radius: 4px;
+            font-size: 1rem;
+            font-family: 'Libre Baskerville', Georgia, serif;
+            max-width: 80px;
+            background: #fff;
+        }
+
+        .input-section input:focus {
+            outline: none;
+            border-color: #c45c4a;
+        }
+
+        .btn {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-family: 'Libre Baskerville', Georgia, serif;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .btn:hover {
+            transform: translateY(-1px);
+        }
+
+        .btn-add {
+            background: #5c7c6a;
+            color: #faf8f3;
+        }
+
+        .btn-add:hover {
+            background: #4a6a58;
+        }
+
+        .btn-draw {
+            background: #c45c4a;
+            color: #faf8f3;
+            width: 100%;
+            font-size: 1rem;
+            padding: 15px;
+            margin-top: 20px;
+            letter-spacing: 2px;
+        }
+
+        .btn-draw:hover {
+            background: #a84d3f;
+        }
+
+        .participants-list {
+            list-style: none;
+            margin: 20px 0;
+            max-height: 250px;
+            overflow-y: auto;
+        }
+
+        .participants-list li {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 15px;
+            background: #fff;
+            margin-bottom: 8px;
+            border-radius: 4px;
+            color: #2d4a3e;
+            border: 1px solid #d4e4d1;
+        }
+
+        .participant-info {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .participant-name {
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .participant-weight {
+            background: #5c7c6a;
+            color: #faf8f3;
+            padding: 2px 10px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            letter-spacing: 1px;
+        }
+
+        .btn-remove {
+            background: transparent;
+            color: #999;
+            padding: 5px 12px;
+            font-size: 0.75rem;
+            border: 1px solid #ddd;
+        }
+
+        .btn-remove:hover {
+            background: #c45c4a;
+            color: #fff;
+            border-color: #c45c4a;
+        }
+
+        .winner-display {
+            text-align: center;
+            padding: 30px 20px;
+            background: #fff;
+            border: 2px solid #c9a962;
+            border-radius: 8px;
+            margin-top: 20px;
+            display: none;
+        }
+
+        .winner-display.show {
+            display: block;
+            animation: celebrate 0.5s ease-out;
+        }
+
+        @keyframes celebrate {
+            0% { transform: scale(0.8); opacity: 0; }
+            50% { transform: scale(1.02); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .winner-label {
+            font-size: 0.85rem;
+            color: #5c7c6a;
+            margin-bottom: 10px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .winner-name {
+            font-family: 'Pinyon Script', cursive;
+            font-size: 3rem;
+            color: #c45c4a;
+        }
+
+        .winner-ornament {
+            margin-top: 15px;
+            color: #c9a962;
+            font-size: 0.9rem;
+            letter-spacing: 5px;
+        }
+
+        .empty-message {
+            text-align: center;
+            color: #8a9e91;
+            padding: 30px;
+            font-style: italic;
+            border: none !important;
+            background: transparent !important;
+        }
+
+        .footer-ornament {
+            text-align: center;
+            margin-top: 25px;
+            color: #5c7c6a;
+            font-size: 0.8rem;
+            letter-spacing: 3px;
+        }
+
+        /* Scrollbar styling */
+        .participants-list::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .participants-list::-webkit-scrollbar-track {
+            background: #f0ede6;
+            border-radius: 3px;
+        }
+
+        .participants-list::-webkit-scrollbar-thumb {
+            background: #5c7c6a;
+            border-radius: 3px;
+        }
+
+        /* Mobile styles */
+        @media (max-width: 480px) {
+            body {
+                padding: 15px 10px;
+            }
+
+            .card {
+                padding: 25px 20px;
+            }
+
+            .card::before {
+                top: 6px;
+                left: 6px;
+                right: 6px;
+                bottom: 6px;
+            }
+
+            .title {
+                font-size: 2.5rem;
+            }
+
+            .subtitle {
+                font-size: 2rem;
+            }
+
+            .input-section {
+                flex-wrap: wrap;
+            }
+
+            .input-section input[type="text"] {
+                flex: 1 1 100%;
+                min-width: 0;
+            }
+
+            .input-section input[type="number"] {
+                flex: 1;
+                max-width: none;
+            }
+
+            .btn-add {
+                flex: 1;
+            }
+
+            .participants-list li {
+                flex-wrap: wrap;
+                gap: 10px;
+                padding: 10px 12px;
+            }
+
+            .participant-info {
+                flex: 1 1 100%;
+                flex-wrap: wrap;
+                gap: 8px;
+            }
+
+            .participant-name {
+                font-size: 1rem;
+            }
+
+            .btn-remove {
+                width: 100%;
+                text-align: center;
+                padding: 8px;
+            }
+
+            .winner-name {
+                font-size: 2.2rem;
+            }
+
+            .btn-draw {
+                padding: 18px 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <div class="header">
+                <div class="title">Christmas</div>
+                <div class="subtitle">Connection Challenge</div>
+            </div>
+
+            <div class="divider">
+                <span class="divider-line"></span>
+                <span class="divider-icon">❄</span>
+                <span class="divider-line"></span>
+            </div>
+
+            <label>
+                Add Participant
+                <span class="weight-hint">(Weight 1-20: higher = better chance)</span>
+            </label>
+            <div class="input-section">
+                <input type="text" id="nameInput" placeholder="Enter name..." maxlength="50">
+                <input type="number" id="weightInput" min="1" max="20" value="10" placeholder="1-20">
+                <button class="btn btn-add" onclick="addParticipant()">Add</button>
+            </div>
+
+            <ul class="participants-list" id="participantsList">
+                <li class="empty-message">No participants yet. Add someone to the raffle!</li>
+            </ul>
+
+            <button class="btn btn-draw" onclick="drawWinner()">Draw Winner</button>
+
+            <div class="winner-display" id="winnerDisplay">
+                <div class="winner-label">The Winner Is</div>
+                <div class="winner-name" id="winnerName"></div>
+                <div class="winner-ornament">✦ ✦ ✦</div>
+            </div>
+
+            <div class="footer-ornament">— ✦ —</div>
+        </div>
+    </div>
+
+    <script>
+        let participants = [];
+
+        function addParticipant() {
+            const nameInput = document.getElementById('nameInput');
+            const weightInput = document.getElementById('weightInput');
+            const name = nameInput.value.trim();
+            let weight = parseInt(weightInput.value);
+
+            if (!name) {
+                alert('Please enter a name!');
+                return;
+            }
+
+            if (isNaN(weight) || weight < 1 || weight > 20) {
+                weight = 10;
+            }
+
+            participants.push({ name, weight });
+            renderList();
+            nameInput.value = '';
+            weightInput.value = '10';
+            nameInput.focus();
+        }
+
+        function removeParticipant(index) {
+            participants.splice(index, 1);
+            renderList();
+        }
+
+        function renderList() {
+            const list = document.getElementById('participantsList');
+
+            if (participants.length === 0) {
+                list.innerHTML = '<li class="empty-message">No participants yet. Add someone to the raffle!</li>';
+                return;
+            }
+
+            list.innerHTML = participants.map((p, i) => `
+                <li>
+                    <div class="participant-info">
+                        <span class="participant-name">${escapeHtml(p.name)}</span>
+                        <span class="participant-weight">Weight: ${p.weight}/20</span>
+                    </div>
+                    <button class="btn btn-remove" onclick="removeParticipant(${i})">Remove</button>
+                </li>
+            `).join('');
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        function drawWinner() {
+            if (participants.length === 0) {
+                alert('Add some participants first!');
+                return;
+            }
+
+            // Create weighted pool
+            const pool = [];
+            participants.forEach(p => {
+                for (let i = 0; i < p.weight; i++) {
+                    pool.push(p.name);
+                }
+            });
+
+            // Random selection
+            const winnerIndex = Math.floor(Math.random() * pool.length);
+            const winner = pool[winnerIndex];
+
+            // Display winner
+            const winnerDisplay = document.getElementById('winnerDisplay');
+            const winnerName = document.getElementById('winnerName');
+
+            winnerDisplay.classList.remove('show');
+
+            // Small delay for animation reset
+            setTimeout(() => {
+                winnerName.textContent = winner;
+                winnerDisplay.classList.add('show');
+            }, 50);
+        }
+
+        // Allow Enter key to add participant
+        document.getElementById('nameInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') addParticipant();
+        });
+
+        document.getElementById('weightInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') addParticipant();
+        });
+    </script>
+</body>
+</html>
