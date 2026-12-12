@@ -191,6 +191,22 @@
             background: #a84d3f;
         }
 
+        .btn-clear {
+            background: transparent;
+            color: #8a9e91;
+            border: 1px solid #c8dbc5;
+            width: 100%;
+            margin-top: 10px;
+            font-size: 0.75rem;
+            padding: 8px;
+        }
+
+        .btn-clear:hover {
+            background: #c45c4a;
+            color: #fff;
+            border-color: #c45c4a;
+        }
+
         .participants-list {
             list-style: none;
             margin: 20px 0;
@@ -422,6 +438,7 @@
             </ul>
 
             <button class="btn btn-draw" onclick="drawWinner()">Draw Winner</button>
+            <button class="btn btn-clear" onclick="clearAll()">Clear All Entries</button>
 
             <div class="winner-display" id="winnerDisplay">
                 <div class="winner-label">The Winner Is</div>
@@ -434,7 +451,36 @@
     </div>
 
     <script>
-        let participants = [];
+        const STORAGE_KEY = 'christmasRaffleParticipants';
+        let participants = loadParticipants();
+
+        function loadParticipants() {
+            try {
+                const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+                if (Array.isArray(saved)) {
+                    return saved.filter(p => p && typeof p.name === 'string' && Number.isFinite(p.weight));
+                }
+            } catch (e) {
+                console.warn('Could not load saved raffle entries:', e);
+            }
+            return [];
+        }
+
+        function saveParticipants() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(participants));
+            } catch (e) {
+                console.warn('Could not save raffle entries:', e);
+            }
+        }
+
+        function clearAll() {
+            if (participants.length === 0) return;
+            if (!confirm('Remove all ' + participants.length + ' raffle entries? This cannot be undone.')) return;
+            participants = [];
+            renderList();
+            document.getElementById('winnerDisplay').classList.remove('show');
+        }
 
         function addParticipant() {
             const nameInput = document.getElementById('nameInput');
@@ -464,6 +510,7 @@
         }
 
         function renderList() {
+            saveParticipants();
             const list = document.getElementById('participantsList');
 
             if (participants.length === 0) {
@@ -518,6 +565,9 @@
                 winnerDisplay.classList.add('show');
             }, 50);
         }
+
+        // Restore any saved entries
+        renderList();
 
         // Allow Enter key to add participant
         document.getElementById('nameInput').addEventListener('keypress', function(e) {
